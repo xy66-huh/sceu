@@ -132,6 +132,17 @@ def read_data(path: str, nrows=None) -> pd.DataFrame:
     :return:  The DataFrame of the content of the data file.
     """
     data = pd.read_csv(path)
+    # 普通宽表：
+    # date,HUFL,HULL,MUFL,MULL,LUFL,LULL,OT
+    if "cols" not in data.columns:
+        if "date" in data.columns:
+            data["date"] = pd.to_datetime(data["date"])
+            data.set_index("date", inplace=True)
+
+        if nrows is not None:
+            data = data.iloc[:nrows]
+
+        return data
     label_exists = "label" in data["cols"].values
 
     all_points = data.shape[0]
